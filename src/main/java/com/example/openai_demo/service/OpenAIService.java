@@ -11,17 +11,14 @@ import java.util.Optional;
 public class OpenAIService {
     @Autowired
     private ChatCompletionRepository repository;
-    // 模拟的 API Key (考核要求)
     private static final String API_KEY = "sk-test-123456";
-    // 鉴权方法
     public boolean validateToken(String token) {
         return API_KEY.equals(token);
     }
-    // 核心：处理聊天请求
     public ChatCompletionResponse processChat(ChatCompletionRequest request) {
 // 1. 获取用户输入
         String userPrompt = request.messages.get(0).content;
-// 2. 模拟 AI 回复 (这里可以是回显，也可以是固定模板)
+// 2. 模拟 AI 回复
         String mockResponse = "收到你的消息: " + userPrompt + " (这是模拟的AI回复)";
 // 3. 构建返回对象
         ChatCompletionResponse response = new ChatCompletionResponse();
@@ -34,7 +31,7 @@ public class OpenAIService {
         choice.index = 0;
         choice.message = msg;
         response.choices = Collections.singletonList(choice);
-// 4. 保存到数据库 (考核要求：生成结果管理)
+// 4. 保存到数据库
         ChatCompletionEntity entity = new ChatCompletionEntity();
         entity.setModel(request.model);
         entity.setPrompt(userPrompt);
