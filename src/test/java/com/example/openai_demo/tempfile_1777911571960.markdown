@@ -1,0 +1,118 @@
+# OpenAI API 兼容服务
+
+## 📖 项目说明
+
+本项目是一个兼容 OpenAI API 规范的后端服务，提供模型推理相关能力。服务支持通过标准的 HTTP 接口接收聊天请求，并返回符合 OpenAI API 格式的响应。
+
+### 核心功能
+- ✅ 兼容 OpenAI Chat Completions API 接口规范
+- ✅ 支持身份验证（Bearer Token）
+- ✅ 支持模拟回复和真实 AI 服务转发两种模式
+- ✅ 聊天记录持久化存储（H2 数据库）
+- ✅ 支持查询和删除历史记录
+- ✅ 支持获取可用模型列表
+
+### 技术栈
+- **后端框架**: Spring Boot 3.4.2
+- **开发语言**: Java 25
+- **数据库**: H2（内存数据库）
+- **构建工具**: Maven
+- **ORM 框架**: Spring Data JPA
+
+---
+
+## 🏗️ 架构设计简述
+
+### 整体架构
+
+### 目录结构
+
+### 数据流程
+1. **客户端发起请求** → `OpenAIController` 接收
+2. **Token 验证** → 验证 Bearer Token 合法性
+3. **业务处理** → `OpenAIService` 处理聊天请求
+4. **AI 回复生成** → 模拟回复或调用真实 OpenAI API
+5. **数据持久化** → 保存到 H2 数据库
+6. **返回响应** → 符合 OpenAI API 格式的 JSON
+
+---
+
+## 🔐 鉴权与生成流程说明
+
+### 鉴权机制
+
+#### 1. Token 验证
+- **验证方式**: Bearer Token
+- **API Key**: `sk-test-123456`（测试密钥）
+- **请求头格式**: `Authorization: Bearer sk-test-123456`
+
+#### 2. 鉴权流程
+#### 3. 代码实现
+### 生成流程
+
+#### 模式 A：模拟回复（默认）
+#### 模式 B：真实 OpenAI API（可选）
+---
+
+## 🚀 快速启动方式
+
+### 环境要求
+- **JDK**: Java 21（推荐使用 LTS 版本）
+- **Maven**: 3.6+
+- **IDE**: IntelliJ IDEA（推荐）或 Eclipse
+
+### 步骤 1：克隆项目
+### 步骤 2：配置项目
+编辑 `src/main/resources/application.yml`：
+### 步骤 3：启动服务
+
+#### 方式一：使用 Maven
+#### 方式二：使用 IDE
+1. 打开 `OpenaiDemoApplication.java`
+2. 右键 → Run 'OpenaiDemoApplication.main()'
+
+### 步骤 4：验证服务
+启动成功后，访问：
+应返回模型列表 JSON。
+
+---
+
+## 🧪 SDK 测试说明
+
+### 使用内置测试客户端
+
+项目提供了 `TestClient.java` 用于快速测试：
+````
+Openai_demo/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/openai_demo/
+│   │   │       ├── OpenaiDemoApplication.java
+│   │   │       ├── Controller/
+│   │   │       │   └── OpenAIController.java
+│   │   │       ├── service/
+│   │   │       │   └── OpenAIService.java
+│   │   │       ├── dto/
+│   │   │       │   ├── ChatCompletionRequest.java
+│   │   │       │   └── ChatCompletionResponse.java
+│   │   │       ├── entity/
+│   │   │       │   └── ChatCompletionEntity.java
+│   │   │       └── repository/
+│   │   │           └── ChatCompletionRepository.java
+│   │   └── resources/
+│   │       ├── application.yml
+│   │       └── application.properties
+│   └── test/
+│       └── java/
+│           └── com/example/openai_demo/
+│               └── TestClient.java
+├── .gitignore
+├── pom.xml
+└── README.md
+````
+
+
+
+
+
